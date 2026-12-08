@@ -19,3 +19,7 @@ button.danger{padding:7px 11px;background:#fff0f0;color:#a33131;font-size:13px}
 .empty-state{padding:42px 20px;text-align:center}.empty-icon{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:50%;background:#e8f4ec;color:#287044;font-size:22px}
 .empty-state h3{margin:14px 0 6px}.empty-state p{margin:0;color:#718096}footer{margin:30px 0;color:#8994a4;font-size:12px;text-align:center}
 @media(max-width:560px){.page{margin:28px auto}.header{flex-direction:column}.panel,.task-card{padding:17px}.task-topline{align-items:flex-start;flex-direction:column}.task-topline select{width:100%}}
+
+.filter-form{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.filter-form label{margin-top:0}.filter-form select{min-width:190px}
+.filter-form a{color:#2857a4;padding:10px 0}
