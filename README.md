@@ -70,3 +70,5 @@ TaskFlow/
 ## Непрерывная интеграция
 
 Конфигурация TeamCity «TaskFlow Docker CI» собирает Docker-образ и проверяет Python-файлы для всех веток. Ветки dev и prod публикуются в Docker Hub alenadaa/taskflow с тегами ветки и ci-<номер сборки>.
+
+Изменения в GitHub автоматически обнаруживаются VCS Trigger TeamCity. Для рабочей ветки feature/lab4-check выполняются сборка и проверка Python-файлов.
