@@ -72,3 +72,14 @@ TaskFlow/
 Конфигурация TeamCity «TaskFlow Docker CI» собирает Docker-образ и проверяет Python-файлы для всех веток. Ветки dev и prod публикуются в Docker Hub alenadaa/taskflow с тегами ветки и ci-<номер сборки>.
 
 Изменения в GitHub автоматически обнаруживаются VCS Trigger TeamCity. Для рабочей ветки feature/lab4-check выполняются сборка и проверка Python-файлов.
+
+## Автоматизированные тесты
+
+Используются pytest, TestClient и отдельная PostgreSQL taskflow_test.
+Модульные тесты помечены unit, интеграционные — integration.
+Для запуска задайте одноразовый TASKFLOW_TEST_PASSWORD и выполните:
+`docker compose -p taskflow-tests-local -f compose.test.yaml run --build --rm tests`.
+После запуска удалите только этот временный проект:
+`docker compose -p taskflow-tests-local -f compose.test.yaml down -v`.
+Не используйте рабочую БД: запуск тестов требует TASKFLOW_TEST_DB=1
+и имени базы taskflow_test. Runtime-образ не содержит pytest и tests.
