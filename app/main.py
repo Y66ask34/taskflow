@@ -11,7 +11,7 @@ from app.models import Task
 
 APP_DIR = Path(__file__).resolve().parent
 STATUSES = {"new", "in_progress", "done"}
-app = FastAPI(title="TaskFlow", description="Минимальный сервис управления задачами", version="0.1.0")
+app = FastAPI(title="TaskFlow", description="Минимальный сервис управления задачами", version="0.2.0")
 app.mount("/static", StaticFiles(directory=str(APP_DIR / "static")), name="static")
 templates = Jinja2Templates(directory=str(APP_DIR / "templates"))
 
@@ -20,9 +20,17 @@ templates = Jinja2Templates(directory=str(APP_DIR / "templates"))
 Base.metadata.create_all(bind=engine)
 
 @app.get("/", response_class=HTMLResponse)
-def show_tasks(request: Request, db: Session = Depends(get_db)):
-    tasks = db.scalars(select(Task).order_by(Task.created_at.desc())).all()
-    return templates.TemplateResponse(request=request, name="index.html", context={"tasks": tasks})
+def show_tasks(request: Request, status: str = "", db: Session = Depends(get_db)):
+    if status and status not in STATUSES:
+        raise HTTPException(status_code=400, detail="Недопустимый статус фильтра")
+    query = select(Task).order_by(Task.created_at.desc())
+    if status:
+        query = query.where(Task.status == status)
+    tasks = db.scalars(query).all()
+    return templates.TemplateResponse(
+        request=request, name="index.html",
+        context={"tasks": tasks, "selected_status": status},
+    )
 
 @app.post("/tasks")
 def create_task(title: str = Form(...), description: str = Form(""), db: Session = Depends(get_db)):

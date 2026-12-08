@@ -10,7 +10,7 @@
 <main class="page">
   <header class="header">
     <div><p class="eyebrow">ПЛАНИРОВАНИЕ ДЕЛ</p><h1>TaskFlow</h1><p class="subtitle">Простой список задач на каждый день</p></div>
-    <span class="version">версия 0.1.0</span>
+    <span class="version">версия 0.2.0</span>
   </header>
 
   <section class="panel">
@@ -26,6 +26,19 @@
 
   <section>
     <div class="section-heading"><h2>Мои задачи</h2><span class="counter">{{ tasks|length }}</span></div>
+    <form action="/" method="get" class="filter-form" aria-label="Фильтр задач">
+      <div>
+        <label for="filter-status">Показать задачи</label>
+        <select id="filter-status" name="status">
+          <option value="" {% if not selected_status %}selected{% endif %}>Все статусы</option>
+          <option value="new" {% if selected_status == "new" %}selected{% endif %}>Новые</option>
+          <option value="in_progress" {% if selected_status == "in_progress" %}selected{% endif %}>В работе</option>
+          <option value="done" {% if selected_status == "done" %}selected{% endif %}>Выполненные</option>
+        </select>
+      </div>
+      <button type="submit">Применить</button>
+      {% if selected_status %}<a href="/">Сбросить фильтр</a>{% endif %}
+    </form>
     {% if tasks %}
       <div class="task-list">
       {% for task in tasks %}
@@ -53,7 +66,11 @@
       {% endfor %}
       </div>
     {% else %}
+      {% if selected_status %}
+        <div class="empty-state"><h3>Задач с выбранным статусом нет</h3><p><a href="/">Показать все задачи</a></p></div>
+      {% else %}
       <div class="empty-state"><div class="empty-icon">✓</div><h3>Пока задач нет</h3><p>Добавьте первую задачу с помощью формы выше.</p></div>
+      {% endif %}
     {% endif %}
   </section>
   <footer>Учебный проект TaskFlow · Данные сохраняются в базе данных</footer>
