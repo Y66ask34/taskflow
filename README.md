@@ -83,3 +83,14 @@ TaskFlow/
 `docker compose -p taskflow-tests-local -f compose.test.yaml down -v`.
 Не используйте рабочую БД: запуск тестов требует TASKFLOW_TEST_DB=1
 и имени базы taskflow_test. Runtime-образ не содержит pytest и tests.
+
+## Версионирование схемы (ЛР8)
+
+Актуальная версия — 0.3.0: добавлен приоритет 0/1/2.
+Схемой PostgreSQL управляет Liquibase 4.33.0: db/changelog.xml и db/migrations.
+Перед запуском приложения примените миграции; автоматическое create_all отключено.
+Штатные снимки pg_dump и структурные JSON хранятся в db/schema.
+Тестовый Compose сам применяет миграции перед pytest в отдельной БД.
+SQLFluff проверяет синтаксис PostgreSQL; scripts/check_sql.py дополнительно
+запрещает опасные операции по явной политике проекта. Это ограниченная
+статическая проверка, а не доказательство отсутствия всех SQL-уязвимостей.

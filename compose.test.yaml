@@ -12,6 +12,18 @@ services:
       retries: 30
     volumes:
       - test_pg_data:/var/lib/postgresql/data
+  migrate:
+    image: liquibase:4.33.0
+    command: ["--search-path=/liquibase/changelog", "--changelog-file=changelog.xml", "update"]
+    environment:
+      LIQUIBASE_COMMAND_URL: jdbc:postgresql://db:5432/taskflow_test
+      LIQUIBASE_COMMAND_USERNAME: taskflow_test
+      LIQUIBASE_COMMAND_PASSWORD: ${TASKFLOW_TEST_PASSWORD:?Set a disposable test password}
+    volumes:
+      - ./db:/liquibase/changelog:ro
+    depends_on:
+      db:
+        condition: service_healthy
   tests:
     build:
       context: .
@@ -20,6 +32,8 @@ services:
       TASKFLOW_TEST_DB: "1"
       TASKFLOW_TEST_DATABASE_URL: postgresql+psycopg://taskflow_test:${TASKFLOW_TEST_PASSWORD:?Set a disposable test password}@db:5432/taskflow_test
     depends_on:
+      migrate:
+        condition: service_completed_successfully
       db:
         condition: service_healthy
 volumes:

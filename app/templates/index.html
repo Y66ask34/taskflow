@@ -10,7 +10,7 @@
 <main class="page">
   <header class="header">
     <div><p class="eyebrow">ПЛАНИРОВАНИЕ ДЕЛ</p><h1>TaskFlow</h1><p class="subtitle">Простой список задач на каждый день</p></div>
-    <span class="version">версия 0.2.0</span>
+    <span class="version">версия 0.3.0</span>
   </header>
 
   <section class="panel">
@@ -20,6 +20,10 @@
       <input id="new-title" name="title" maxlength="200" placeholder="Например, подготовить отчёт" required>
       <label for="new-description">Описание</label>
       <textarea id="new-description" name="description" rows="2" placeholder="Дополнительная информация (необязательно)"></textarea>
+      <label for="new-priority">Приоритет</label>
+      <select id="new-priority" name="priority">
+        <option value="0">Низкий</option><option value="1">Обычный</option><option value="2">Высокий</option>
+      </select>
       <button type="submit">Добавить задачу</button>
     </form>
   </section>
@@ -56,6 +60,12 @@
             <input id="title-{{ task.id }}" name="title" maxlength="200" value="{{ task.title }}" required>
             <label for="description-{{ task.id }}">Описание</label>
             <textarea id="description-{{ task.id }}" name="description" rows="2">{{ task.description }}</textarea>
+            <label for="priority-{{ task.id }}">Приоритет</label>
+            <select id="priority-{{ task.id }}" name="priority">
+              {% for value, label in [(0, 'Низкий'), (1, 'Обычный'), (2, 'Высокий')] %}
+              <option value="{{ value }}" {% if task.priority == value %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
             <div class="actions"><button type="submit" class="secondary">Сохранить</button></div>
           </form>
           <form action="/tasks/{{ task.id }}/delete" method="post" class="delete-form"
