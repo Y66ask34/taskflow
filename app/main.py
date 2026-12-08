@@ -69,4 +69,4 @@ def delete_task(task_id: int, db: Session = Depends(get_db)):
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok"}
+    return {"status": "error"}  # intentional Lab 7 application regression
