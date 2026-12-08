@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — список задач</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+<main class="page">
+  <header class="header">
+    <div><p class="eyebrow">ПЛАНИРОВАНИЕ ДЕЛ</p><h1>TaskFlow</h1><p class="subtitle">Простой список задач на каждый день</p></div>
+    <span class="version">версия 0.1.0</span>
+  </header>
+
+  <section class="panel">
+    <h2>Новая задача</h2>
+    <form action="/tasks" method="post">
+      <label for="new-title">Название</label>
+      <input id="new-title" name="title" maxlength="200" placeholder="Например, подготовить отчёт" required>
+      <label for="new-description">Описание</label>
+      <textarea id="new-description" name="description" rows="2" placeholder="Дополнительная информация (необязательно)"></textarea>
+      <button type="submit">Добавить задачу</button>
+    </form>
+  </section>
+
+  <section>
+    <div class="section-heading"><h2>Мои задачи</h2><span class="counter">{{ tasks|length }}</span></div>
+    {% if tasks %}
+      <div class="task-list">
+      {% for task in tasks %}
+        <article class="task-card">
+          <form action="/tasks/{{ task.id }}/update" method="post">
+            <div class="task-topline">
+              <span class="task-id">Задача #{{ task.id }}</span>
+              <select name="status" aria-label="Статус задачи">
+                <option value="new" {% if task.status == "new" %}selected{% endif %}>Новая</option>
+                <option value="in_progress" {% if task.status == "in_progress" %}selected{% endif %}>В работе</option>
+                <option value="done" {% if task.status == "done" %}selected{% endif %}>Выполнена</option>
+              </select>
+            </div>
+            <label for="title-{{ task.id }}">Название</label>
+            <input id="title-{{ task.id }}" name="title" maxlength="200" value="{{ task.title }}" required>
+            <label for="description-{{ task.id }}">Описание</label>
+            <textarea id="description-{{ task.id }}" name="description" rows="2">{{ task.description }}</textarea>
+            <div class="actions"><button type="submit" class="secondary">Сохранить</button></div>
+          </form>
+          <form action="/tasks/{{ task.id }}/delete" method="post" class="delete-form"
+                onsubmit="return confirm('Удалить эту задачу?');">
+            <button type="submit" class="danger">Удалить</button>
+          </form>
+        </article>
+      {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><div class="empty-icon">✓</div><h3>Пока задач нет</h3><p>Добавьте первую задачу с помощью формы выше.</p></div>
+    {% endif %}
+  </section>
+  <footer>Учебный проект TaskFlow · Данные сохраняются в базе данных</footer>
+</main>
+</body>
+</html>
