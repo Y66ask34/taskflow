@@ -1,0 +1,83 @@
+{
+  "columns": [
+    {
+      "default_value": "nextval('tasks_id_seq'::regclass)",
+      "name": "id",
+      "not_null": true,
+      "position": 1,
+      "table_name": "tasks",
+      "type": "integer"
+    },
+    {
+      "default_value": null,
+      "name": "title",
+      "not_null": true,
+      "position": 2,
+      "table_name": "tasks",
+      "type": "character varying(200)"
+    },
+    {
+      "default_value": null,
+      "name": "description",
+      "not_null": true,
+      "position": 3,
+      "table_name": "tasks",
+      "type": "text"
+    },
+    {
+      "default_value": null,
+      "name": "status",
+      "not_null": true,
+      "position": 4,
+      "table_name": "tasks",
+      "type": "character varying(20)"
+    },
+    {
+      "default_value": null,
+      "name": "created_at",
+      "not_null": true,
+      "position": 5,
+      "table_name": "tasks",
+      "type": "timestamp with time zone"
+    },
+    {
+      "default_value": null,
+      "name": "updated_at",
+      "not_null": true,
+      "position": 6,
+      "table_name": "tasks",
+      "type": "timestamp with time zone"
+    }
+  ],
+  "constraints": [
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "tasks_pkey",
+      "table_name": "tasks"
+    }
+  ],
+  "indexes": [
+    {
+      "definition": "CREATE INDEX ix_tasks_id ON public.tasks USING btree (id)",
+      "name": "ix_tasks_id",
+      "table_name": "tasks"
+    },
+    {
+      "definition": "CREATE UNIQUE INDEX tasks_pkey ON public.tasks USING btree (id)",
+      "name": "tasks_pkey",
+      "table_name": "tasks"
+    }
+  ],
+  "sequences": [
+    {
+      "cache_size": 1,
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "name": "tasks_id_seq",
+      "start_value": 1
+    }
+  ]
+}
