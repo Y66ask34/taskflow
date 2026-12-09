@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict ehPUFfl4mhKcl3BFuP1ZyEtAEPjuzFONSlbf69Ip4UvZpZXh9x5dho0O2T1j0MM
+\restrict kLyaHd0zbPEziQRhukkbM37ajt0mpDMIYQSeSTVWlJIRGyDfJMQzbQbwgUgrijz
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
@@ -81,8 +81,15 @@ CREATE INDEX ix_tasks_id ON public.tasks USING btree (id);
 
 
 --
+-- Name: ix_tasks_priority; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_tasks_priority ON public.tasks USING btree (priority);
+
+
+--
 -- PostgreSQL database dump complete
 --
 
-\unrestrict ehPUFfl4mhKcl3BFuP1ZyEtAEPjuzFONSlbf69Ip4UvZpZXh9x5dho0O2T1j0MM
+\unrestrict kLyaHd0zbPEziQRhukkbM37ajt0mpDMIYQSeSTVWlJIRGyDfJMQzbQbwgUgrijz
 
