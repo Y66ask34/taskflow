@@ -10,4 +10,8 @@
   <preConditions onFail="MARK_RAN"><not><columnExists tableName="tasks" columnName="priority" schemaName="public"/></not></preConditions>
   <sqlFile path="migrations/002_priority.sql" relativeToChangelogFile="true"/>
  </changeSet>
+ <changeSet id="003" author="taskflow">
+  <preConditions onFail="MARK_RAN"><not><indexExists indexName="ix_tasks_priority" schemaName="public"/></not></preConditions>
+  <sqlFile path="migrations/003_priority_index.sql" relativeToChangelogFile="true"/>
+ </changeSet>
 </databaseChangeLog>
